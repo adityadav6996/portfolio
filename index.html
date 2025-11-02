@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya Yadav - Portfolio</title>
+    <style>
+        /*
+        ==============================
+        1. CSS Reset & Variables
+        ==============================
+        */
+        :root {
+            --primary-color: #3498db; /* Blue */
+            --secondary-color: #2c3e50; /* Dark Navy */
+            --text-color: #ecf0f1; /* Light Gray */
+            --background-color: #1a1a1a; /* Dark Background */
+            --card-background: #252525;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color var(--transition-speed) ease;
+        }
+
+        a:hover {
+            color: #5dade2; /* Lighter blue on hover */
+        }
+
+        /*
+        ==============================
+        2. Utility Classes & Layout
+        ==============================
+        */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /*
+        ==============================
+        3. Header & Hero Section
+        ==============================
+        */
+        header {
+            background: var(--secondary-color);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .nav-links a {
+            margin-left: 25px;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: color var(--transition-speed) ease, transform var(--transition-speed) ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px); /* Subtle hover animation */
+        }
+
+        .hero {
+            padding: 150px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://picsum.photos/1920/1080?grayscale');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-color);
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color var(--transition-speed) ease, transform var(--transition-speed) ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-button:hover {
+            background-color: #5dade2;
+            transform: scale(1.05); /* Zoom in effect on hover */
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /*
+        ==============================
+        4. About & Skills & Projects (Previous sections remain the same)
+        ==============================
+        */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: left;
+            font-size: 1.1em;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-item {
+            background-color: var(--card-background);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, background-color var(--transition-speed) ease;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px); /* Lift up effect */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            background-color: var(--secondary-color); /* Darker background on hover */
+        }
+
+        .skill-item h4 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            text-align: left;
+        }
+
+        .project-card {
+            background-color: var(--card-background);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Spring-like transition */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: scale(1.03);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .project-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .project-info a {
+            display: inline-block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+
+        /*
+        ==============================
+        5. Contact Section (UPDATED)
+        ==============================
+        */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+            padding: 20px;
+            background-color: var(--background-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--secondary-color);
+            border-radius: 4px;
+            background-color: var(--card-background);
+            color: var(--text-color);
+            font-size: 1em;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+        }
+
+        .social-link {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-color);
+            color: var(--background-color);
+        }
+
+        /*
+        ==============================
+        6. Footer
+        ==============================
+        */
+        footer {
+            background: var(--secondary-color);
+            color: var(--text-color);
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9em;
+        }
+
+        /*
+        ==============================
+        7. Media Queries (Responsiveness)
+        ==============================
+        */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 100px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero p {
+                font-size: 1.2em;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Aditya Yadav</div>
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Hi, I'm Aditya Yadav 👋</h1>
+            <p>Full Stack Developer | Problem Solver | Innovator</p>
+            <a href="#projects" class="cta-button">View My Work</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>
+                    I am *Aditya Yadav*, a passionate and dedicated developer with a strong focus on creating efficient and user-friendly web applications.
+                    My journey in technology is driven by a curiosity to learn and a commitment to solving real-world problems.
+                    I have experience working with modern web frameworks and love transforming complex ideas into simple, elegant code.
+                </p>
+                <p style="margin-top: 15px;">
+                    When I'm not coding, you can find me exploring new tech, reading, or playing strategy games. Let's build something amazing together!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" style="background-color: var(--card-background);">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <h4>HTML5 & CSS3</h4>
+                    <p>Semantic markup and modern, responsive design.</p>
+                </div>
+                <div class="skill-item">
+                    <h4>JavaScript (ES6+)</h4>
+                    <p>Deep knowledge of core concepts and asynchronous programming.</p>
+                </div>
+                <div class="skill-item">
+                    <h4>React / Vue</h4>
+                    <p>Building dynamic, high-performance user interfaces.</p>
+                </div>
+                <div class="skill-item">
+                    <h4>Node.js & Express</h4>
+                    <p>Backend development, REST APIs, and server management.</p>
+                </div>
+                <div class="skill-item">
+                    <h4>Databases (SQL/NoSQL)</h4>
+                    <p>PostgreSQL, MongoDB, and efficient data modeling.</p>
+                </div>
+                <div class="skill-item">
+                    <h4>Git & DevOps</h4>
+                    <p>Version control, deployment (Netlify/Vercel), and CI/CD basics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="https://picsum.photos/400/200?random=1" alt="Project 1" class="project-image">
+                    <div class="project-info">
+                        <h3>E-commerce Platform</h3>
+                        <p>A full-stack application built with React and Node.js, featuring secure payments and user authentication.</p>
+                        <a href="#">View Project &rarr;</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://picsum.photos/400/200?random=2" alt="Project 2" class="project-image">
+                    <div class="project-info">
+                        <h3>Task Management App</h3>
+                        <p>A mobile-first task tracker using Vue.js, optimized for speed and real-time updates.</p>
+                        <a href="#">View Project &rarr;</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://picsum.photos/400/200?random=3" alt="Project 3" class="project-image">
+                    <div class="project-info">
+                        <h3>Data Visualization Dashboard</h3>
+                        <p>An interactive dashboard using D3.js to display complex data sets in clear charts.</p>
+                        <a href="#">View Project &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background-color: var(--card-background);">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p style="font-size: 1.2em; max-width: 600px; margin: 0 auto 30px;">
+                I am currently open to new opportunities. Fill out the form below or connect with me on LinkedIn!
+            </p>
+            
+            <div class="contact-form">
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required placeholder="Tell me about your project or opportunity..."></textarea>
+                    </div>
+
+                    <button type="submit" class="cta-button">Send Message</button>
+                </form>
+            </div>
+            
+            <a 
+                href="https://www.linkedin.com/in/aditya-yadav-7a931037a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" 
+                target="_blank" 
+                class="social-link"
+                style="margin-top: 40px; border-color: #0077B5; color: #0077B5;"
+            >
+                Connect on LinkedIn 🌐
+            </a>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Aditya Yadav. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
